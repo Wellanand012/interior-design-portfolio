@@ -84,6 +84,29 @@
       border: 1px solid currentColor;
       border-radius: 999px;
     }
+    .google-signin {
+      padding: 10px 15px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      cursor: pointer;
+    }
+    .google-signin:hover { background: rgba(255,255,255,.1); }
+    .nav.scrolled .google-signin:hover { background: rgba(23,32,29,.07); }
+    .google-signin[hidden] { display: none; }
+    .account-name {
+      max-width: 150px;
+      overflow: hidden;
+      font-size: .72rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .account-name[hidden] { display: none; }
 
     .hero {
       min-height: 790px;
@@ -468,6 +491,143 @@
     }
     .footer-links { display: flex; gap: 22px; }
 
+    .assistant-launcher {
+      position: fixed;
+      z-index: 30;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--forest);
+      box-shadow: 0 12px 35px rgba(13, 30, 23, .28);
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .assistant-launcher:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(13, 30, 23, .34); }
+    .assistant-launcher .spark { color: #dec99e; font-size: 1.15rem; }
+    .assistant-panel {
+      position: fixed;
+      z-index: 31;
+      right: 24px;
+      bottom: 90px;
+      display: flex;
+      width: min(390px, calc(100vw - 32px));
+      height: min(560px, calc(100dvh - 125px));
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(23,32,29,.14);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(13, 30, 23, .25);
+    }
+    .assistant-panel[hidden] { display: none; }
+    .assistant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 18px;
+      color: white;
+      background: var(--forest);
+    }
+    .assistant-head strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .assistant-head span { color: rgba(255,255,255,.68); font-size: .7rem; }
+    .assistant-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      color: white;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .assistant-messages {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding: 18px;
+      background: #f5f2eb;
+    }
+    .assistant-message {
+      max-width: 88%;
+      padding: 11px 13px;
+      border-radius: 14px 14px 14px 4px;
+      color: var(--ink);
+      background: white;
+      font-size: .83rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .assistant-message.user {
+      align-self: flex-end;
+      border-radius: 14px 14px 4px 14px;
+      color: white;
+      background: var(--forest);
+    }
+    .assistant-status {
+      min-height: 20px;
+      padding: 0 18px 8px;
+      color: #6b756f;
+      background: #f5f2eb;
+      font-size: .7rem;
+    }
+    .assistant-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .assistant-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      font-size: .8rem;
+    }
+    .assistant-form input:focus { outline: 2px solid rgba(32,56,47,.25); }
+    .assistant-form button {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: var(--forest);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .assistant-form button:disabled { opacity: .5; cursor: wait; }
+    .assistant-legal {
+      padding: 0 14px 12px;
+      color: #707873;
+      background: var(--paper);
+      font-size: .65rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
@@ -485,6 +645,10 @@
     @media (max-width: 720px) {
       .nav { height: 64px; padding: 0 20px; }
       .brand span:last-child { display: none; }
+      .nav-links { gap: 8px; }
+      .nav-cta { display: none; }
+      .google-signin { padding: 9px 11px; font-size: .65rem; }
+      .account-name { max-width: 100px; font-size: .65rem; }
       .hero {
         height: auto;
         min-height: 760px;
@@ -522,6 +686,8 @@
       .process-step { min-height: 170px; padding: 34px 20px; }
       .contact { min-height: 390px; padding: 60px 20px; }
       footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; }
+      .assistant-launcher { right: 16px; bottom: 16px; min-height: 50px; padding: 0 16px; }
+      .assistant-panel { right: 16px; bottom: 76px; height: min(560px, calc(100dvh - 100px)); }
     }
     @media print {
       .nav, .hero-actions, .contact .button { display: none; }
@@ -541,6 +707,9 @@
       <a href="#projects">Projects</a>
       <a href="#expertise">Expertise</a>
       <a class="nav-cta" href="#contact">Let's talk</a>
+      <button class="google-signin" id="google-signin" type="button">Sign in with Google</button>
+      <span class="account-name" id="account-name" hidden></span>
+      <button class="google-signin" id="google-signout" type="button" hidden>Sign out</button>
     </div>
   </nav>
 
@@ -731,6 +900,28 @@
     </div>
   </footer>
 
+  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel">
+    <span class="spark">✦</span> Ask the Design Assistant
+  </button>
+  <section class="assistant-panel" id="assistant-panel" aria-label="Interior design AI assistant" hidden>
+    <header class="assistant-head">
+      <div>
+        <strong>Design Assistant</strong>
+        <span>Interior ideas, made personal</span>
+      </div>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Close assistant">×</button>
+    </header>
+    <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+      <div class="assistant-message">Hello! I can help you explore room layouts, color palettes, materials, and lighting. Sign in with Google to start chatting.</div>
+    </div>
+    <div class="assistant-status" id="assistant-status" role="status"></div>
+    <form class="assistant-form" id="assistant-form">
+      <input id="assistant-input" type="text" maxlength="1200" placeholder="Ask about your space..." aria-label="Your design question" autocomplete="off">
+      <button id="assistant-send" type="submit" aria-label="Send message">↑</button>
+    </form>
+    <div class="assistant-legal">AI suggestions are for inspiration and do not replace professional site measurements or technical advice.</div>
+  </section>
+
   <script>
     const nav = document.getElementById("nav");
     window.addEventListener("scroll", () => {
@@ -748,5 +939,6 @@
 
     document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
   </script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
