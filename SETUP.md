@@ -6,7 +6,7 @@ The portfolio is hosted on GitHub Pages. Firebase Authentication handles Google 
 
 1. Create a project at [Firebase Console](https://console.firebase.google.com/).
 2. Register a Web app in Project settings and copy its Firebase web configuration.
-3. In `app.js`, replace the four `YOUR_FIREBASE_...` values with the Web app's `apiKey`, `authDomain`, `projectId`, and `appId`. Firebase web configuration is public client configuration; do not put Gemini credentials here.
+3. In `app.js`, replace the four `YOUR_FIREBASE_...` values with the Web app's `apiKey`, `authDomain`, `projectId`, and `appId`. Firebase web configuration is public client configuration; never put the OpenAI API key here.
 4. In **Authentication → Sign-in method**, enable **Google**.
 5. In **Authentication → Settings → Authorized domains**, add `wellanand012.github.io`.
 6. In Google Cloud Console, configure the OAuth consent screen if Google prompts you to do so. Use the Firebase-managed OAuth client for the Google provider.
