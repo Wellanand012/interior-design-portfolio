@@ -1,0 +1,8 @@
+{
+  "name": "interior-design-functions",
+  "description": "Secure backend for the portfolio design assistant.",
+  "main": "index.js",
+  "engines": {"node": "20"},
+  "scripts": {"lint": "node --check index.js"},
+  "dependencies": {"firebase-functions": "^6.3.2"}
+}
