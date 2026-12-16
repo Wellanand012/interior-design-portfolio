@@ -1,0 +1,5 @@
+node_modules/
+.firebase/
+.firebaserc
+functions/.secret.local
+functions/.env*
