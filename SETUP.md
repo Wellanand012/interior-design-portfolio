@@ -2,14 +2,15 @@
 
 The portfolio is hosted on GitHub Pages. Firebase Authentication handles Google sign-in, and a Firebase callable Cloud Function calls OpenAI without exposing the OpenAI API key to site visitors.
 
-## 1. Create a Firebase project
+## 1. Connect the Firebase project
 
-1. Create a project at [Firebase Console](https://console.firebase.google.com/).
-2. Register a Web app in Project settings and copy its Firebase web configuration.
-3. In `app.js`, replace the four `YOUR_FIREBASE_...` values with the Web app's `apiKey`, `authDomain`, `projectId`, and `appId`. Firebase web configuration is public client configuration; never put the OpenAI API key here.
-4. In **Authentication → Sign-in method**, enable **Google**.
-5. In **Authentication → Settings → Authorized domains**, add `wellanand012.github.io`.
-6. In Google Cloud Console, configure the OAuth consent screen if Google prompts you to do so. Use the Firebase-managed OAuth client for the Google provider.
+The Web app's `apiKey`, `authDomain`, `projectId`, and `appId` are configured in `app.js` for the `planning-with-ai-f784e` Firebase project. Firebase web configuration is public client configuration; never put an OpenAI API key or Firebase Admin service-account credentials in browser code.
+
+Enable Google: In Firebase Console → **Authentication → Sign-in method**, enable **Google**.
+
+Authorize GitHub Pages: In **Authentication → Settings → Authorized domains**, add `wellanand012.github.io`.
+
+Google OAuth consent: In Google Cloud Console, configure the OAuth consent screen if Google prompts you to do so. Use the Firebase-managed OAuth client for the Google provider.
 
 ## 2. Configure and deploy the backend
 
@@ -34,13 +35,10 @@ The callable function requires a signed-in Firebase user and validates the quest
 
 ## 3. Restrict the Firebase web API key
 
-In Google Cloud Console, restrict the Firebase Web API key to the portfolio's HTTP referrers:
-
-- `https://wellanand012.github.io/*`
-- `https://wellanand012.github.io/interior-design-portfolio/*`
+In Google Cloud Console, restrict the Firebase Web API key's HTTP referrers to `https://wellanand012.github.io/*` and `https://wellanand012.github.io/interior-design-portfolio/*`.
 
 Restrict its APIs to the Firebase APIs required by Authentication and Functions. Firebase web API keys identify the project; they are not substitutes for user authentication or backend secret protection.
 
 ## 4. Verify
 
-Open the GitHub Pages site, sign in with Google, then ask a design question. The assistant does not store chat history. Review Firebase billing and OpenAI usage limits before sharing the assistant publicly.
+Open the GitHub Pages site and sign in with Google. The assistant's callable function also requires deployment and a configured OpenAI secret before it can answer questions. The assistant does not store chat history. Review Firebase billing and OpenAI usage limits before sharing the assistant publicly.
