@@ -1,36 +1,21 @@
 # Google sign-in and Gemini assistant setup
 
-The portfolio uses Firebase Authentication for Google sign-in and a Firebase callable Cloud Function to call the Gemini API. The Gemini API key stays in Firebase Secret Manager and is never sent to the browser.
+The portfolio uses Firebase Authentication for Google sign-in and Firebase AI Logic for Gemini. This uses the Gemini Developer API on the Spark plan; no Firebase Cloud Function, Blaze upgrade, or Gemini API key in browser code is needed. Firebase App Check with reCAPTCHA Enterprise protects the public web app.
 
-## 1. Firebase Authentication
+## Step 1: Enable Firebase AI Logic
 
-The Firebase Web App configuration is already set in `app.js` for project `planning-with-ai-f784e`. In Firebase Console, enable Google under **Authentication → Sign-in method** and add `wellanand012.github.io` under **Authentication → Settings → Authorized domains**.
+Open the Firebase AI Logic setup page for project `planning-with-ai-f784e`: https://console.firebase.google.com/project/planning-with-ai-f784e/ailogic/ . Select **Get started**, choose **Gemini Developer API**, and complete the guided setup for the existing Firebase Web app. Keep the Firebase project on Spark. The configured `gemini-4-hydrogen` model is available without enabling billing.
 
-## 2. Create and store a Gemini API key
+## Step 2: Configure App Check for the public site
 
-Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey). Keep it private; do not put it in `app.js`, GitHub, or chat. Restrict the key to the Gemini API where the console allows API restrictions.
+Firebase AI Logic requires App Check for public web access. In Google Cloud Console, select project `planning-with-ai-f784e`, open **Security → reCAPTCHA**, and create a **Web / score-based** reCAPTCHA Enterprise key for `wellanand012.github.io`. Do not enable a checkbox challenge.
 
-Cloud Functions deployment requires the Firebase project to use the Blaze plan and the Firebase CLI. From the project folder:
+In Firebase Console, open **Security → App Check → Apps**, register the portfolio Web app with the reCAPTCHA Enterprise provider, and use that key. Confirm **Firebase AI Logic** enforcement is enabled in the App Check **APIs** tab.
 
-```sh
-npm install -g firebase-tools
-firebase login
-firebase use --add
-firebase functions:secrets:set GEMINI_API_KEY
-```
+Copy the reCAPTCHA Enterprise **site key** (public key) into `recaptchaSiteKey` in `app.js`, replacing `YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY`. Never put the reCAPTCHA secret key or service-account credentials in website code or chat.
 
-Paste the Gemini API key directly at the terminal prompt. Never share it in chat or commit it to source control.
+## Step 3: Publish and verify
 
-## 3. Deploy the assistant
+Commit/publish the updated `app.js` through GitHub Pages, open the live site, sign in with Google, then ask a defensive cybersecurity or secure software question. If App Check rejects a request, verify the site key matches the registered web app and that the production domain is on the reCAPTCHA key.
 
-From the project folder, deploy the callable function:
-
-```sh
-firebase deploy --only functions:askDesignAssistant
-```
-
-The function uses Google's Interactions API with Gemini 4 Hydrogen. It disables server-side conversation storage, requires a signed-in Firebase user, and validates question length. The function runs on Node.js 20 and uses the built-in `fetch`; no additional npm package is required.
-
-## 4. Verify
-
-Open the GitHub Pages site, sign in with Google, and ask a defensive cybersecurity or secure software question. Review Gemini API quotas and Firebase billing before sharing the assistant publicly. The assistant does not store chat history.
+Gemini Developer API usage is subject to Google's free-tier quotas and data-use terms. Check the current limits before sharing the assistant widely. The assistant does not store chat history.
